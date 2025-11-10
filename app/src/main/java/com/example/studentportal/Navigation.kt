@@ -5,6 +5,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.compose.runtime.collectAsState
 
 @Composable
 fun Navigation(navController: NavHostController) {
@@ -25,7 +26,7 @@ fun Navigation(navController: NavHostController) {
         // Claim item screen
         composable("claim/{itemId}") { backStackEntry ->
             val itemId = backStackEntry.arguments?.getString("itemId")
-            val item = lostItemViewModel.items.value.find { it.id == itemId }
+            val item = lostItemViewModel.items.collectAsState().value.find { it.id == itemId }
             if (item != null) {
                 ClaimItemScreen(
                     item = item,
