@@ -7,11 +7,32 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 
 @Composable
-fun Navigation(navController: NavHostController){
+fun Navigation(navController: NavHostController) {
+    val lostItemViewModel: LostItemViewModel = viewModel()
 
-    NavHost(navController, startDestination = "list") {
-        composable("list") { LostItemsListScreen(LostItemViewModel) { item -> navController.navigate("claim/${item.id}") } }
+    NavHost(navController = navController, startDestination = "list") {
 
+        // Lost items list
+        composable("list") {
+            LostItemsListScreen(
+                viewModel = lostItemViewModel,
+                onItemClick = { item ->
+                    navController.navigate("claim/${item.id}")
+                }
+            )
+        }
+
+        // Claim item screen
+        composable("claim/{itemId}") { backStackEntry ->
+            val itemId = backStackEntry.arguments?.getString("itemId")
+            val item = lostItemViewModel.items.value.find { it.id == itemId }
+            if (item != null) {
+                ClaimItemScreen(
+                    item = item,
+                    viewModel = lostItemViewModel,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+        }
     }
-
 }

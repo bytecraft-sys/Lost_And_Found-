@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "831950342851",
+    "project_id": "lostnfound-28fe9",
+    "storage_bucket": "lostnfound-28fe9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:831950342851:android:42adf3f2de05aceecff076",
+        "android_client_info": {
+          "package_name": "com.example.studentportal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD64dMONZ2UowHvS3waAWOXlIesS7wnAoI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
